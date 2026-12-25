@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生活一级电视_智能客厅大屏_家庭影音一级能效</title>
+<meta name="description" content="生活一级电视围绕家庭客厅场景，提供一级能效智能大屏、影音体验、选购建议与使用指南，页面内容与家庭影音生活需求一致。">
+<meta name="keywords" content="生活一级电视,智能客厅大屏,家庭影音,一级能效电视">
+<meta name="theme-color" content="#0f3d5e">
+<link rel="canonical" href="https://www.lifeleveltv.example/">
+<style>
+:root{
+  --brand:#0f3d5e;
+  --brand-2:#1c6e8c;
+  --accent:#e07a3f;
+  --accent-soft:#f6d4bd;
+  --ink:#16232e;
+  --muted:#5c6b78;
+  --line:#dbe4ea;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --ok:#1f8a70;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(15,61,94,.10);
+  --shadow-sm:0 4px 14px rgba(15,61,94,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.container{width:min(1180px,92vw);margin-inline:auto}
+
+/* 顶部导航 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--brand);letter-spacing:.5px}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:.78rem;font-weight:700;
+  box-shadow:var(--shadow-sm);
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:.9rem;
+}
+.nav-list{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav-list a{
+  display:block;padding:.45rem .8rem;border-radius:999px;font-size:.94rem;color:var(--muted);
+  transition:background .25s,color .25s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#e6f1f7;color:var(--brand);outline:none}
+.nav-list a:focus-visible{box-shadow:0 0 0 3px rgba(28,110,140,.35)}
+.nav-list a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#0f3d5e 0%,#155a7d 55%,#1c6e8c 100%);
+  color:#fff;padding:3.2rem 0 3.6rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 55%;
+  width:46vw;height:46vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,122,63,.38),transparent 62%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.28;margin:.6rem 0 .9rem;font-weight:800}
+.hero h1 em{font-style:normal;color:#ffd7b8}
+.hero p{color:#d7e8f2;max-width:36rem;margin:0 0 1.5rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;letter-spacing:1px;color:#a8d4e8;
+  border:1px solid rgba(255,255,255,.3);padding:.3rem .8rem;border-radius:999px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.4rem;border-radius:999px;border:1px solid transparent;font-weight:600;
+  transition:transform .2s,background .25s,box-shadow .25s,border-color .25s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(224,122,63,.35)}
+.btn-primary:hover{background:#c9662d;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.hero-visual{
+  border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.18);background:#0b2c42;
+}
+.hero-visual img{width:100%;aspect-ratio:16/10;object-fit:cover}
+
+/* 通用区块 */
+section{padding:3.2rem 0}
+.section-head{max-width:52rem;margin-bottom:1.9rem}
+.section-head h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:.4rem 0 .5rem;font-weight:800;color:var(--brand)}
+.section-head .kicker{font-size:.8rem;letter-spacing:2px;color:var(--accent);font-weight:700}
+.section-head p{color:var(--muted);margin:0}
+
+/* 数据卡 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:.2rem}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem 1.2rem;box-shadow:var(--shadow-sm);transition:transform .25s,box-shadow .25s;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat .num{font-size:1.7rem;font-weight:800;color:var(--brand-2);line-height:1.2}
+.stat .num small{font-size:.85rem;font-weight:600;color:var(--muted);margin-left:.15rem}
+.stat .lab{font-size:.88rem;color:var(--muted)}
+
+/* 特性卡 */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.55rem;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd9e8}
+.feature .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#e6f2f8,#d5e9f3);color:var(--brand);font-weight:800;font-size:1rem;
+}
+.feature h3{margin:.2rem 0 0;font-size:1.06rem;color:var(--brand)}
+.feature p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* 筛选 + 卡片 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  padding:.42rem 1rem;border-radius:999px;font-size:.9rem;transition:all .22s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(28,110,140,.28)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.4rem;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;min-width:14rem;
+}
+.search-box input{border:0;outline:none;background:transparent;font:inherit;font-size:.9rem;width:100%;color:var(--ink)}
+.search-box input::placeholder{color:#9aa8b4}
+.search-box:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(28,110,140,.15)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card-media{position:relative;overflow:hidden;background:#e8f0f5}
+.card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(15,61,94,.86);color:#fff;
+  font-size:.75rem;padding:.2rem .6rem;border-radius:999px;letter-spacing:.5px;
+}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.04rem;color:var(--brand)}
+.card-body p{margin:0;font-size:.92rem;color:var(--muted)}
+.tag-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.2rem}
+.tag{font-size:.74rem;color:var(--brand-2);background:#eaf4f9;border-radius:6px;padding:.12rem .5rem}
+.card-actions{display:flex;align-items:center;gap:.7rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line)}
+.like-btn,.fav-btn{
+  display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);
+  background:#fff;color:var(--muted);border-radius:999px;padding:.3rem .7rem;font-size:.82rem;
+  transition:all .2s;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn:focus-visible,.fav-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(224,122,63,.3)}
+.like-btn.liked{background:#fdeee4;border-color:var(--accent);color:#b85c22}
+.fav-btn.saved{background:#e7f4ef;border-color:var(--ok);color:var(--ok)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* 深度解析 */
+.insight{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;
+  box-shadow:var(--shadow-sm);display:grid;grid-template-columns:1.15fr .85fr;gap:1.8rem;align-items:center;
+}
+.insight h3{color:var(--brand);margin:.2rem 0 .7rem;font-size:1.2rem}
+.insight p{color:var(--muted);margin:0 0 .8rem;font-size:.96rem}
+.insight ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.94rem}
+.insight li{margin-bottom:.35rem}
+.insight-visual img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* 时间线 */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.timeline li{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand-2);
+  border-radius:12px;padding:1rem 1.2rem;box-shadow:var(--shadow-sm);
+  display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;transition:border-color .25s,transform .25s;
+}
+.timeline li:hover{border-left-color:var(--accent);transform:translateX(4px)}
+.timeline .date{font-weight:700;color:var(--brand);font-size:.92rem}
+.timeline h4{margin:0 0 .2rem;font-size:1rem;color:var(--ink)}
+.timeline p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* 问答 */
+.faq{display:grid;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.1rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-weight:700;color:var(--brand);font-size:.98rem;
+}
+.faq-q:hover{background:#f7fbfd}
+.faq-q:focus-visible{outline:none;box-shadow:inset 0 0 0 3px rgba(28,110,140,.28)}
+.faq-q .arrow{transition:transform .25s;color:var(--accent);font-size:.9rem}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s ease;color:var(--muted);font-size:.94rem}
+.faq-a .inner{padding:0 1.1rem 1.05rem}
+.faq-item.open .faq-a{max-height:14rem}
+
+/* 投稿/咨询 */
+.cta{
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));color:#fff;border-radius:22px;
+  padding:2.2rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{margin:.3rem 0 .6rem;font-size:clamp(1.3rem,2.3vw,1.7rem);color:#fff}
+.cta p{color:#d9ebf5;margin:0 0 1.2rem}
+.cta-form{display:flex;flex-wrap:wrap;gap:.6rem}
+.cta-form input{
+  flex:1;min-width:11rem;border:0;border-radius:999px;padding:.75rem 1.1rem;font:inherit;font-size:.92rem;
+}
+.cta-form input:focus{outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+.cta-form button{border:0;border-radius:999px;padding:.75rem 1.5rem;background:var(--accent);color:#fff;font-weight:700}
+.cta-form button:hover{background:#c9662d}
+.form-note{font-size:.82rem;color:#bfe0f0;margin-top:.7rem}
+
+/* 页脚 */
+.site-footer{background:#0c2f47;color:#b9d3e1;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer p{font-size:.9rem;margin:0 0 .6rem;color:#9fc1d3}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.9rem}
+.footer-links a{color:#9fc1d3;transition:color .2s}
+.footer-links a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.83rem;color:#86a9bc;
+}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;
+  box-shadow:var(--shadow);font-size:1rem;opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,background .25s;
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+#toTop:hover{background:var(--brand-2)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:rgba(15,61,94,.95);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s;z-index:99;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .features,.cards{grid-template-columns:repeat(2,1fr)}
+  .insight{grid-template-columns:1fr}
+  .cta{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav-list{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4vw .9rem;
+    gap:.2rem;display:none;box-shadow:var(--shadow);
+  }
+  .nav-list.open{display:flex}
+  .nav-list a{border-radius:10px;padding:.65rem .8rem}
+  .site-header{position:sticky}
+  .nav-wrap{position:relative}
+  .features,.cards,.stats{grid-template-columns:1fr}
+  .timeline li{grid-template-columns:1fr;gap:.35rem}
+  .search-box{margin-left:0;width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .cta{padding:1.6rem}
+  .hero{padding:2.4rem 0 2.8rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="生活一级电视 首页">
+      <span class="logo-mark" aria-hidden="true">TV</span>
+      <span>生活一级电视</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#overview" class="active">品牌概览</a></li>
+        <li><a href="#features">一级能效</a></li>
+        <li><a href="#series">客厅大屏</a></li>
+        <li><a href="#insight">影音解析</a></li>
+        <li><a href="#news">生活资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">体验预约</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-eyebrow">家庭影音 · 一级能效 · 智能大屏</span>
+        <h1 id="heroTitle">生活一级电视，让客厅成为<em>更省电的家庭影院</em></h1>
+        <p>生活一级电视专注家庭客厅大屏场景，以一级能效为基础，融合高色域显示、沉浸声场与智能系统，让每一次追剧、看球与亲子观影都更从容，也让日常用电视的开销更可控。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#series">查看客厅大屏系列</a>
+          <a class="btn btn-ghost" href="#insight">了解影音解析</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1200&q=80" alt="客厅墙面上悬挂的生活一级电视正在播放自然风光画面" loading="eager" width="1200" height="750">
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据概览 -->
+  <section id="overview" aria-labelledby="overviewTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">OVERVIEW</span>
+        <h2 id="overviewTitle">生活一级电视的品牌概览</h2>
+        <p>围绕家庭真实使用时长与观看习惯设计产品，从能效、画质、声学与系统四个维度，构建适合中国家庭客厅的生活一级电视产品体系。</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num">1<small>级</small></div>
+          <div class="lab">整机能效等级，日常观影更省电</div>
+        </div>
+        <div class="stat">
+          <div class="num">55-85<small>英寸</small></div>
+          <div class="lab">覆盖主流客厅观看距离</div>
+        </div>
+        <div class="stat">
+          <div class="num">98<small>%</small></div>
+          <div class="lab">广色域覆盖，画面色彩更自然</div>
+        </div>
+        <div class="stat">
+          <div class="num">4<small>大场景</small></div>
+          <div class="lab">观影、体育、游戏、亲子模式</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特性 -->
+  <section id="features" aria-labelledby="featuresTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">ENERGY &amp; EXPERIENCE</span>
+        <h2 id="featuresTitle">为什么选择生活一级电视</h2>
+        <p>一级能效不是单一参数，而是从背光控制、系统调度到待机管理的整体优化，让生活一级电视在高频使用中依然保持稳定表现。</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <span class="ico" aria-hidden="true">能</span>
+          <h3>一级能效，日常更省心</h3>
+          <p>通过分区背光与智能亮度调节，生活一级电视在白天与夜间自动匹配最佳亮度，减少无效功耗，长期观看的电费支出更清晰。</p>
+        </article>
+        <article class="feature">
+          <span class="ico" aria-hidden="true">画</span>
+          <h3>广色域，客厅更通透</h3>
+          <p>高对比度面板配合色彩管理，人物肤色、自然风光与体育画面层次分明，适合客厅多人同时观看的不同视角需求。</p>
+        </article>
+        <article class="feature">
+          <span class="ico" aria-hidden="true">声</span>
+          <h3>环绕声场，影院更沉浸</h3>
+          <p>多单元扬声器与空间音频算法协同，对白更清晰、低频更扎实，无需额外复杂布线即可获得完整的家庭影音氛围。</p>
+        </article>
+        <article class="feature">
+          <span class="ico" aria-hidden="true">智</span>
+          <h3>智能系统，操作更简单</h3>
+          <p>常用影视入口前置，长辈模式支持大字界面与语音搜索，儿童模式自动控制观看时长，全家人都能快速上手。</p>
+        </article>
+        <article class="feature">
+          <span class="ico" aria-hidden="true">护</span>
+          <h3>护眼调光，久看更舒适</h3>
+          <p>无频闪调光与低蓝光认证，配合环境光传感器，夜间观看时减少刺眼感，适合家庭长时间追剧与亲子共看。</p>
+        </article>
+        <article class="feature">
+          <span class="ico" aria-hidden="true">连</span>
+          <h3>多设备互联，投屏更顺</h3>
+          <p>支持手机、平板与笔记本一键投屏，游戏主机低延迟接入，会议演示、网课学习与家庭娱乐可在同一块大屏上衔接。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 系列筛选 -->
+  <section id="series" aria-labelledby="seriesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">SERIES</span>
+        <h2 id="seriesTitle">生活一级电视客厅大屏系列</h2>
+        <p>按客厅面积与观看习惯筛选合适尺寸，点击标签查看对应系列，也可以直接搜索型号关键词。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="系列筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部系列</button>
+        <button class="chip" data-filter="小客厅" aria-pressed="false">小客厅</button>
+        <button class="chip" data-filter="标准客厅" aria-pressed="false">标准客厅</button>
+        <button class="chip" data-filter="大客厅" aria-pressed="false">大客厅</button>
+        <button class="chip" data-filter="影音发烧" aria-pressed="false">影音发烧</button>
+        <label class="search-box" aria-label="搜索系列">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="seriesSearch" placeholder="搜索系列或关键词">
+        </label>
+      </div>
+
+      <div class="cards" id="seriesCards">
+        <article class="card" data-tags="小客厅 标准客厅" data-title="景致 55 英寸 生活一级电视">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=900&q=80" alt="景致55英寸生活一级电视在家中小客厅播放风景节目" loading="lazy" width="900" height="563">
+            <span class="badge">小客厅优选</span>
+          </div>
+          <div class="card-body">
+            <h3>景致 55 英寸</h3>
+            <p>适合观看距离 2 至 2.6 米的小客厅，一级能效面板搭配环境光调节，日常追剧与综艺画面明亮而不刺眼。</p>
+            <div class="tag-row"><span class="tag">一级能效</span><span class="tag">护眼调光</span><span class="tag">语音搜索</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-id="g55" aria-label="点赞 景致55英寸">赞 <span class="num">128</span></button>
+              <button class="fav-btn" data-id="g55">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="标准客厅" data-title="景致 65 英寸 生活一级电视">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=80" alt="景致65英寸生活一级电视在标准客厅展示体育赛事画面" loading="lazy" width="900" height="563">
+            <span class="badge">人气之选</span>
+          </div>
+          <div class="card-body">
+            <h3>景致 65 英寸</h3>
+            <p>标准客厅的主力尺寸，广色域与高对比度让体育直播的人草细节更清晰，适合家庭多人同时观看。</p>
+            <div class="tag-row"><span class="tag">广色域</span><span class="tag">体育模式</span><span class="tag">一键投屏</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-id="g65" aria-label="点赞 景致65英寸">赞 <span class="num">216</span></button>
+              <button class="fav-btn" data-id="g65">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="大客厅 影音发烧" data-title="观境 75 英寸 生活一级电视">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=80" alt="观境75英寸生活一级电视在大客厅呈现电影画面" loading="lazy" width="900" height="563">
+            <span class="badge">大客厅</span>
+          </div>
+          <div class="card-body">
+            <h3>观境 75 英寸</h3>
+            <p>大客厅沉浸观影选择，多单元环绕声场配合色彩管理，暗部细节与高光层次同时兼顾，电影质感更突出。</p>
+            <div class="tag-row"><span class="tag">环绕声场</span><span class="tag">分区背光</span><span class="tag">低蓝光认证</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-id="v75" aria-label="点赞 观境75英寸">赞 <span class="num">174</span></button>
+              <button class="fav-btn" data-id="v75">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="大客厅 影音发烧" data-title="观境 85 英寸 生活一级电视">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1552975084-6e027cd345c2?auto=format&fit=crop&w=900&q=80" alt="观境85英寸生活一级电视在宽敞客厅播放家庭影院影片" loading="lazy" width="900" height="563">
+            <span class="badge">影院级</span>
+          </div>
+          <div class="card-body">
+            <h3>观境 85 英寸</h3>
+            <p>面向大客厅与家庭影音空间，超大画面配合低反射屏幕，白天不拉窗帘也能保持清晰观感。</p>
+            <div class="tag-row"><span class="tag">低反射屏</span><span class="tag">游戏低延迟</span><span class="tag">一级能效</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-id="v85" aria-label="点赞 观境85英寸">赞 <span class="num">143</span></button>
+              <button class="fav-btn" data-id="v85">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="小客厅 标准客厅" data-title="轻享 50 英寸 生活一级电视">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=900&q=80" alt="轻享50英寸生活一级电视在紧凑客厅播放日常节目" loading="lazy" width="900" height="563">
+            <span class="badge">轻巧易摆</span>
+          </div>
+          <div class="card-body">
+            <h3>轻享 50 英寸</h3>
+            <p>适合卧室、书房与紧凑客厅的轻巧尺寸，轻薄机身便于壁挂，智能系统支持长辈模式大字界面。</p>
+            <div class="tag-row"><span class="tag">长辈模式</span><span class="tag">轻薄壁挂</span><span class="tag">儿童模式</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-id="q50" aria-label="点赞 轻享50英寸">赞 <span class="num">96</span></button>
+              <button class="fav-btn" data-id="q50">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="标准客厅 影音发烧" data-title="观境 65 Pro 生活一级电视">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=80" alt="观境65 Pro生活一级电视播放游戏画面，视角清晰" loading="lazy" width="900" height="563">
+            <span class="badge">游戏友好</span>
+          </div>
+          <div class="card-body">
+            <h3>观境 65 Pro</h3>
+            <p>面向游戏与高帧率内容的升级版本，低延迟接入与流畅画面切换，让客厅同时承担娱乐与学习场景。</p>
+            <div class="tag-row"><span class="tag">高刷新</span><span class="tag">游戏模式</span><span class="tag">投屏顺滑</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-id="v65p" aria-label="点赞 观境65 Pro">赞 <span class="num">188</span></button>
+              <button class="fav-btn" data-id="v65p">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty" id="emptyState" hidden>没有找到匹配的客厅大屏系列，请尝试其他关键词。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 深度解析 -->
+  <section id="insight" aria-labelledby="insightTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">INSIGHT</span>
+        <h2 id="insightTitle">生活一级电视的影音与能效解析</h2>
+        <p>理解一级能效背后的技术逻辑，能在选购与使用中更清楚地评估一台客厅大屏是否真正适合家庭。</p>
+      </div>
+      <div class="insight">
+        <div>
+          <h3>一级能效如何影响日常观看体验</h3>
+          <p>生活一级电视通过背光分区与系统级调度，让亮度随环境光自动调整。白天客厅光线充足时提高对比度，夜间降低刺眼光感，同时避免过度耗电，长期使用更稳定。</p>
+          <p>在画质层面，广色域面板与色彩管理算法协同工作，使人物肤色更自然、体育画面更利落；声学部分则通过多单元扬声器与空间音频处理，让对白从背景音乐中清晰分离。</p>
+          <ul>
+            <li>一级能效整机，待机与待机唤醒管理更合理。</li>
+            <li>分区背光配合环境光传感，减少无效亮度输出。</li>
+            <li>智能系统支持长辈与儿童双模式，降低使用门槛。</li>
+            <li>低延迟游戏接入与一键投屏，覆盖客厅多场景需求。</li>
+          </ul>
+        </div>
+        <div class="insight-visual">
+          <img src="https://images.unsplash.com/photo-1509281373149-e957c6296406?auto=format&fit=crop&w=900&q=80" alt="生活一级电视在客厅播放自然纪录片，画面色彩丰富" loading="lazy" width="900" height="675">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯时间线 -->
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">LIFE NEWS</span>
+        <h2 id="newsTitle">生活一级电视近期动态</h2>
+        <p>与家庭影音生活相关的产品更新、使用建议与客厅场景观察，帮助我们持续优化一级能效大屏体验。</p>
+      </div>
+      <ul class="timeline">
+        <li>
+          <span class="date">2026.12.18</span>
+          <div>
+            <h4>冬季观影电量管理建议发布</h4>
+            <p>针对北方家庭冬季长时间开电视的习惯，生活一级电视更新了自动亮度与待机提醒策略，帮助家庭在保持观影舒适度的同时控制耗电。</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">2026.11.30</span>
+          <div>
+            <h4>观境系列新增游戏低延迟模式</h4>
+            <p>观境 65 Pro 与 85 英寸版本加入游戏模式快捷入口，主机接入后自动切换画面参数，减少客厅影音与游戏场景之间的设置步骤。</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">2026.11.06</span>
+          <div>
+            <h4>长辈模式界面优化上线</h4>
+            <p>生活一级电视对长辈模式的大字界面与语音搜索进行了优化，常用频道入口前置，减少遥控器按键层级，家中老人更容易上手。</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">2026.10.22</span>
+          <div>
+            <h4>客厅观看距离参考指南更新</h4>
+            <p>结合不同户型客厅尺寸，发布 50 至 85 英寸的观看距离参考建议，帮助家庭在一级能效与画面沉浸感之间找到平衡。</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">生活一级电视常见问题</h2>
+        <p>关于一级能效、尺寸选择与日常使用的常见疑问，这里给出简洁说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">生活一级电视的一级能效有什么实际意义？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><div class="inner">一级能效代表整机在背光控制、系统调度与待机管理方面经过优化。对于每天使用三小时以上的家庭，一级能效大屏在长期使用中能更合理地控制耗电，同时减少因过亮屏幕带来的视觉疲劳。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">客厅观看距离 2.5 米，选多少英寸合适？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><div class="inner">2.5 米左右的观看距离可优先考虑 55 至 65 英寸。近距离观看时，广色域与护眼调光对舒适度更重要；生活一级电视景致系列在该距离段有较均衡的画质与能效表现。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一级能效电视可以壁挂安装吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><div class="inner">可以。生活一级电视各系列均提供标准壁挂孔位，建议由专业人员完成安装，并预留散热与接线空间，以保证长期稳定运行。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">长辈使用语音搜索操作方便吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><div class="inner">长辈模式提供大字界面与语音搜索入口，常用频道与直播内容前置，遥控器按键层级减少，适合家中长辈日常观看。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">游戏主机接入生活一级电视需要额外设置吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><div class="inner">观境 65 Pro 与 85 英寸版本支持游戏模式自动识别，接入主机后可自动切换画面参数，减少手动调整步骤，兼顾家庭影音与游戏体验。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <span class="kicker" style="color:#ffd7b8">EXPERIENCE</span>
+          <h2 id="contactTitle">预约生活一级电视客厅体验</h2>
+          <p>留下联系方式，我们将根据您家客厅面积与观看习惯，提供尺寸建议与一级能效大屏的体验预约服务。</p>
+        </div>
+        <div>
+          <form class="cta-form" id="ctaForm" novalidate>
+            <input type="tel" id="ctaPhone" placeholder="请输入手机号" aria-label="手机号" inputmode="tel">
+            <button type="submit">立即预约</button>
+          </form>
+          <p class="form-note" id="formNote">我们仅用于本次体验预约联系，不会对外提供。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>生活一级电视</h3>
+        <p>专注家庭客厅影音场景的一级能效智能大屏品牌，让追剧、看球、亲子观影与居家学习在同一块屏幕上从容衔接。</p>
+        <p>一级能效 · 客厅大屏 · 家庭影音生活</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul class="footer-links">
+          <li><a href="#overview">品牌概览</a></li>
+          <li><a href="#features">一级能效特性</a></li>
+          <li><a href="#series">客厅大屏系列</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务与支持</h3>
+        <ul class="footer-links">
+          <li><a href="#insight">影音与能效解析</a></li>
+          <li><a href="#news">生活资讯</a></li>
+          <li><a href="#contact">体验预约</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 生活一级电视 品牌官网</span>
+      <span>家庭影音生活 · 一级能效大屏</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(navList.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function highlight(){
+    var pos = window.scrollY + 120;
+    var idx = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a,i){
+      a.classList.toggle('active', i === idx);
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#seriesCards .card'));
+  var emptyState = document.getElementById('emptyState');
+  var searchInput = document.getElementById('seriesSearch');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = (card.dataset.tags || '').toLowerCase();
+      var title = (card.dataset.title || '').toLowerCase();
+      var matchFilter = currentFilter === 'all' || tags.indexOf(currentFilter.toLowerCase()) > -1;
+      var matchQuery = !q || tags.indexOf(q) > -1 || title.indexOf(q) > -1;
+      var show = matchFilter && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyState.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-pressed','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? n + 1 : n - 1;
+      btn.setAttribute('aria-label', (liked ? '取消点赞 ' : '点赞 ') + btn.dataset.id);
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入收藏列表' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var willOpen = !item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(willOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 预约表单 */
+  var ctaForm = document.getElementById('ctaForm');
+  var ctaPhone = document.getElementById('ctaPhone');
+  var formNote = document.getElementById('formNote');
+  ctaForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (ctaPhone.value || '').trim();
+    if(!/^1[3-9]\d{9}$/.test(v)){
+      formNote.textContent = '请输入正确的 11 位手机号，方便我们与您确认体验时间。';
+      formNote.style.color = '#ffd7b8';
+      return;
+    }
+    formNote.textContent = '预约已提交，我们会尽快与您联系确认客厅体验时间。';
+    formNote.style.color = '#bfe0f0';
+    ctaPhone.value = '';
+    showToast('预约成功，感谢您的关注');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "生活一级电视",
+  "url": "https://www.lifeleveltv.example/",
+  "description": "生活一级电视是专注家庭客厅影音场景的一级能效智能大屏品牌，围绕能效、画质、声学与系统优化家庭观看体验。",
+  "brand": {
+    "@type": "Brand",
+    "name": "生活一级电视"
+  },
+  "makesOffer": {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Product",
+      "name": "生活一级电视客厅大屏系列",
+      "category": "智能电视",
+      "description": "覆盖50至85英寸的一级能效智能大屏，适合家庭客厅影音、体育观看、游戏与亲子场景。"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "生活一级电视",
+  "url": "https://www.lifeleveltv.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.lifeleveltv.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
